@@ -6,5 +6,5 @@ export interface User {
   realName: string | null;
   role: Role | null;
   email: string | null;
-  avatar: string | undefined;
+  avatarHash: string | null;
 }

@@ -82,7 +82,10 @@ const canEdit = computed(() => isAdmin.value || isCurrentUser.value);
 const isCurrentUser = computed(() => currentUser.value?.userName == user.value?.userName);
 const canChangePassword = computed(() => isCurrentUser.value);
 const ready = computed(() => userReady.value);
-const avatarUrl = computed(() => user.value?.avatar);
+const avatarUrl = computed(() => {
+  const hash = user.value?.avatarHash;
+  return hash ? `/avatar/${hash}?s=100&d=mp` : undefined;
+});
 
 const saveMutation = useMutation({
   mutationFn: async () => {

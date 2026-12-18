@@ -33,7 +33,9 @@ if (!browser.isCapable()) {
   alert('PokerBunch requires a better browser');
 }
 
-initAnalytics({ domain: 'pokerbunch.com', endpoint: '/metrics/collect' });
+if (import.meta.env.PROD) {
+  initAnalytics({ domain: 'pokerbunch.com', endpoint: '/metrics/collect' });
+}
 
 const router = createRouter(routes);
 const app = createApp(Root);

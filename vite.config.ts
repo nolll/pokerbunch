@@ -41,6 +41,10 @@ export default defineConfig(({ mode }) => {
           secure: false,
           ws: true,
         },
+        '/avatar/': {
+          target: 'https://gravatar.com',
+          changeOrigin: true,
+        },
       },
     },
   };
