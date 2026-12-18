@@ -3,6 +3,7 @@ import { createApp } from 'vue';
 import './styles';
 import { createRouter } from 'vue-router';
 import { VueQueryPlugin } from '@tanstack/vue-query';
+import { init as initAnalytics } from '@plausible-analytics/tracker';
 import routes from './routes';
 import Root from './components/Root.vue';
 import { OhVueIcon, addIcons } from 'oh-vue-icons';
@@ -31,6 +32,8 @@ addIcons(
 if (!browser.isCapable()) {
   alert('PokerBunch requires a better browser');
 }
+
+initAnalytics({ domain: 'pokerbunch.com', endpoint: '/metrics/collect' });
 
 const router = createRouter(routes);
 const app = createApp(Root);

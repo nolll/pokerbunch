@@ -20,6 +20,7 @@
     "serve": "cross-env NODE_ENV=dev vite serve"
   },
   "dependencies": {
+    "@plausible-analytics/tracker": "^0.4.7",
     "@tanstack/vue-query": "^5.104.0",
     "axios": "^1.20.0",
     "chart.js": "^4.5.1",
