@@ -1,6 +1,7 @@
 import { resolve } from 'path';
 import vue from '@vitejs/plugin-vue';
 import { defineConfig, loadEnv } from 'vite';
+import { sri } from 'vite-plugin-sri3';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
@@ -11,7 +12,7 @@ export default defineConfig(({ mode }) => {
         styles: resolve(import.meta.dirname, './css'),
       },
     },
-    plugins: [vue()],
+    plugins: [vue(), sri()],
     build: {
       rollupOptions: {
         output: {
